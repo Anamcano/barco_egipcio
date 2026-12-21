@@ -2,9 +2,8 @@
 <html lang="es">
 <head>
 <style>
-.Hotspot { width: 24px; height: 24px; border-radius: 50%; border: 2px solid white; background: #8a5a2b; cursor: pointer; }
-.HotspotAnnotation { background: white; border-radius: 8px; padding: 8px; width: 180px; font-size: 14px; text-align: left; }
-.HotspotAnnotation img { width: 100%; border-radius: 4px; }
+.Hotspot { width: 24px; height: 24px; border-radius: 50%; border: 2px solid white; background: #8a5a2b; cursor: pointer; } .HotspotAnnotation { display: none; background: white; border-radius: 8px; padding: 8px; width: 180px; font-size: 14px; text-align: left; }
+.Hotspot.abierta .HotspotAnnotation { display: block; }
 </style>
 <meta charset="UTF-8">
 <title>barco_egipcio — interpretación interactiva 3D</title>
@@ -20,5 +19,18 @@
 </model-viewer>
 <p>Modelo realizado por Ana María Cano.</p>
 <p>Las zonas más oscuras corresponden a partes no capturadas en la fotogrametría, cerradas en la versión reconstruida. Se dejan visibles para distinguir la superficie documentada de la interpretada.</p>
+<script>
+const visor = document.querySelector('model-viewer');
+document.querySelectorAll('.Hotspot').forEach(punto => {
+  punto.addEventListener('click', () => {
+    const estabaAbierta = punto.classList.contains('abierta');
+    document.querySelectorAll('.Hotspot').forEach(p => p.classList.remove('abierta'));
+    if (!estabaAbierta) {
+      punto.classList.add('abierta');
+      visor.cameraTarget = punto.dataset.position;
+    }
+  });
+});
+</script>
 </body>
 </html>
