@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <style>
-.Hotspot { width: 24px; height: 24px; border-radius: 50%; border: 2px solid white; background: #8a5a2b; cursor: pointer; } .HotspotAnnotation { display: none; background: white; border-radius: 8px; padding: 12px; width: 260px; font-size: 18px; text-align: left; } .HotspotAnnotation img { width: 100%; max-height: 160px; object-fit: cover; border-radius: 4px; display: block; margin: 6px 0; }
+.Hotspot { width: 24px; height: 24px; border-radius: 50%; border: 2px solid white; background: #8a5a2b; cursor: pointer; } .HotspotAnnotation { display: none; position: absolute; left: 34px; top: 50%; transform: translateY(-50%); background: white; border-radius: 8px; padding: 12px; width: 240px; max-height: 320px; overflow-y: auto; font-size: 16px; text-align: left; box-shadow: 0 4px 16px rgba(0,0,0,0.25); } .HotspotAnnotation img { width: 100%; max-height: 160px; object-fit: cover; border-radius: 4px; display: block; margin: 6px 0; }
 .Hotspot.abierta .HotspotAnnotation { display: block; }
 </style>
 
@@ -13,7 +13,7 @@
 <body>
 <h1>Modelo 3D de una figura contemporánea que simula un esquife de papiro, obtenido por fotogrametría y procesado en MeshLab</h1>
 <p>Prototipo de interpretación interactiva: arrastra para girar la pieza y pincha en los puntos de información para ver cada detalle y vuelve a pinchar para salir.</p>
-<model-viewer src="barco_egipcio.glb" camera-controls auto-rotate camera-orbit="180deg 75deg auto" style="width:100%; height:70vh;">
+<model-viewer src="barco_egipcio.glb" camera-controls camera-orbit="180deg 75deg auto" style="width:100%; height:70vh;">
 <button class="Hotspot" slot="hotspot-esfinge" data-position="-8.669704940905747m 10.308992248172533m 3.194424260789173m" data-normal="0.058288105319786815m -0.21923874106613467m -0.9739285760228857m">
 <div class="HotspotAnnotation"><strong>Esfinge</strong><br><img src="Esfinge.jpeg" alt="Esfinge de la barca"> Se trata de una estatua con cabeza humana y cuerpo de león tendida sobre las cuatro patas. Su existencia se relaciona con el poder, laq fuerza y la protección. Su nombre procede de la palabra egipcia "Sheps-anj, que significa "imagen viviente" ya que en la mitología egípcia se creía en la posibilidad de que estas imágenes podían cobrar vida. La más famosa es la Gran Esfinge de Guiza, situada junto a las pirámides de Keops y Kefren.</div>
 </button>
